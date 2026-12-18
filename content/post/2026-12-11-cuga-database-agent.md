@@ -1,9 +1,9 @@
 ---
-title: "Building a database agent with CUGA: lessons from the first day"
+title: "Building a database agent with CUGA: lessons from a second attempt"
 date: '2026-12-11'
 layout: post
 slug: cuga-database-agent
-summary: "A second look at the CUGA agent framework: where to start, what the harness kit generates, and what I learned about SQL tools, prompts, policies and observability."
+summary: "Notes from a second attempt at building a database agent with CUGA: what the harness kit generates, designing SQL tools to cut LLM turns, policies that fire, and a 22 GB Docker image."
 tags:
     - cuga
     - agents
