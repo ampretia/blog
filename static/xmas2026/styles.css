@@ -205,6 +205,25 @@ main { width: 100%; max-width: 480px; padding: 24px 16px; }
 
 .tile.filled .num { opacity: 0.6; }
 
+.tile-link {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  text-decoration: none;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.tile-link:hover, .tile-link:focus-visible { background: rgba(212, 175, 55, 0.14); }
+
+.tile-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+}
+
 .tile.revealed { opacity: 0.45; }
 
 @keyframes pop {
@@ -250,11 +269,10 @@ main { width: 100%; max-width: 480px; padding: 24px 16px; }
   border-radius: 8px;
   color: var(--text);
   font-size: 1rem;
-  outline: none;
-  transition: border-color .3s ease;
+  transition: border-color .3s ease, box-shadow .2s ease;
 }
 
-#answer:focus { border-color: var(--gold); }
+#answer:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2); outline: none; }
 
 .options {
   display: grid;
@@ -279,6 +297,7 @@ main { width: 100%; max-width: 480px; padding: 24px 16px; }
 }
 
 .opt:hover:not(:disabled), .opt:focus-visible { border-color: var(--gold); }
+.opt:focus-visible { box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2); }
 
 .opt.selected {
   border-color: var(--gold);
@@ -346,7 +365,10 @@ main { width: 100%; max-width: 480px; padding: 24px 16px; }
   text-shadow: 0 0 14px rgba(212, 175, 55, 0.45);
 }
 
-.donemsg h3 a:focus-visible { outline: none; }
+.donemsg h3 a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+}
 
 @keyframes finalIn {
   from { opacity: 0; transform: translateY(10px) scale(.92); }
@@ -370,6 +392,14 @@ main { width: 100%; max-width: 480px; padding: 24px 16px; }
 
 @media (prefers-reduced-motion: reduce) {
   .snow { display: none !important; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media (min-width: 600px) {

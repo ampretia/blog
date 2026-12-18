@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'">
   <title>An Elemental Christmas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +12,7 @@
 </head>
 <body>
   <main>
-    <section id="menu" class="screen active">
+    <section id="menu" class="screen active" aria-label="Main menu">
       <h1 class="title">An Elemental Christmas</h1>
       <div class="choices">
         <button class="choice" data-shape="tree" aria-label="Christmas tree">
@@ -33,7 +34,7 @@
         </button>
       </div>
       <div class="modes" role="group" aria-label="Difficulty">
-        <button class="mode selected" data-mode="easy" aria-label="Easy mode — pick from options" title="Easy — pick">
+        <button class="mode selected" data-mode="easy" aria-pressed="true" aria-label="Easy mode — pick from options" title="Easy — pick">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <line x1="12" y1="3" x2="12" y2="21"/>
             <line x1="4.2" y1="7.5" x2="19.8" y2="16.5"/>
@@ -42,7 +43,7 @@
           </svg>
           <span class="mode-label">Pick</span>
         </button>
-        <button class="mode" data-mode="hard" aria-label="Hard mode — type the answer" title="Hard — type">
+        <button class="mode" data-mode="hard" aria-pressed="false" aria-label="Hard mode — type the answer" title="Hard — type">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
           </svg>
@@ -51,21 +52,21 @@
       </div>
     </section>
 
-    <section id="quiz" class="screen">
+    <section id="quiz" class="screen" aria-label="Element quiz">
       <div id="grid" class="grid"></div>
-      <p id="progress" class="progress"></p>
+      <p id="progress" class="progress" aria-live="polite"></p>
       <div id="cluebox" class="cluebox">
-        <p id="clue" class="clue"></p>
+        <p id="clue" class="clue" aria-live="polite"></p>
         <form id="answerForm" autocomplete="off">
           <input id="answer" type="text" autocomplete="off" autocapitalize="none"
                  spellcheck="false" placeholder="Element or symbol" aria-label="Your answer">
           <div id="options" class="options"></div>
           <button id="check" type="submit">Check</button>
         </form>
-        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <p id="feedback" class="feedback" aria-live="polite" tabindex="-1"></p>
       </div>
       <div id="doneMsg" class="donemsg gone">
-        <h2>Merry Christmas<br>&amp;<br>Elementary<br>New Year!</h2>
+        <h2 tabindex="-1">Merry Christmas<br>&amp;<br>Elementary<br>New Year!</h2>
       <h3 class="tagline"><a href="https://ampretia.co.uk" target="_blank" rel="noopener">ampretia.co.uk</a></h3>
       </div>
     </section>

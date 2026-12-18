@@ -220,7 +220,7 @@ function swapScreen(id, ready) {
 function buildGrid(shape) {
   const grid = $('grid');
   grid.classList.remove('done');
-  grid.innerHTML = '';
+  grid.replaceChildren();
   state.tiles = {};
   const maxW = Math.max(...shape.rows.map(r => r.length));
   grid.style.gridTemplateColumns = `repeat(${maxW}, var(--tile))`;
@@ -246,7 +246,10 @@ function buildGrid(shape) {
       t.style.gridColumn = off + c + 1;
       t.style.animationDelay = `${num * 35}ms`;
       t.dataset.symbol = sym;
-      t.innerHTML = `<span class="num">${num}</span>`;
+      const numEl = document.createElement('span');
+      numEl.className = 'num';
+      numEl.textContent = num;
+      t.appendChild(numEl);
       state.tiles[sym] = { el: t, num };
       grid.appendChild(t);
     });
@@ -259,12 +262,25 @@ function fillTile(sym, revealed) {
   el.classList.remove('target', 'blank');
   el.classList.add('filled');
   if (revealed) el.classList.add('revealed');
-  el.innerHTML = `<span class="num">${info.n}</span><span class="sym">${sym}</span>`;
+  const numEl = document.createElement('span');
+  numEl.className = 'num';
+  numEl.textContent = info.n;
+  const symEl = document.createElement('span');
+  symEl.className = 'sym';
+  symEl.textContent = sym;
+  const link = document.createElement('a');
+  link.className = 'tile-link';
+  link.href = `https://periodic-table.io/element-${info.n}`;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.setAttribute('aria-label', `${info.name} (${info.n}) — open on periodic-table.io`);
+  link.append(numEl, symEl);
+  el.replaceChildren(link);
 }
 
 function buildOptions(sym) {
   const wrap = $('options');
-  wrap.innerHTML = '';
+  wrap.replaceChildren();
   const pool = Object.keys(SHAPES[state.shape].clues).filter(k => k !== sym);
   const picks = shuffled([sym, ...shuffled(pool).slice(0, 3)]);
   picks.forEach(o => {
@@ -310,6 +326,8 @@ function showClue() {
   $('options').hidden = !easy;
   if (easy) {
     buildOptions(sym);
+    const first = $('options').querySelector('.opt');
+    if (first) first.focus();
   } else {
     input.focus();
   }
@@ -341,6 +359,7 @@ function submit() {
     $('answer').disabled = true;
     setOptionsDisabled(true);
     $('feedback').textContent = '';
+    $('feedback').focus();
     fillTile(sym, false);
     next();
   } else {
@@ -350,7 +369,9 @@ function submit() {
       $('answer').disabled = true;
       setOptionsDisabled(true);
       const info = ELEMENTS[sym];
-      $('feedback').textContent = `It was ${info.name} (${sym})`;
+      const fb = $('feedback');
+      fb.textContent = `It was ${info.name} (${sym})`;
+      fb.focus();
       fillTile(sym, true);
       next();
     } else {
@@ -396,6 +417,7 @@ function complete() {
     done.hidden = false;
     done.classList.remove('gone');
     done.classList.add('reveal');
+    done.querySelector('h2').focus();
     snow.start();
   }, tiles.length * 45 + 500);
 }
@@ -424,7 +446,11 @@ document.querySelectorAll('.choice').forEach(btn => {
 document.querySelectorAll('.mode').forEach(btn => {
   btn.addEventListener('click', () => {
     state.mode = btn.dataset.mode;
-    document.querySelectorAll('.mode').forEach(b => b.classList.toggle('selected', b === btn));
+    document.querySelectorAll('.mode').forEach(b => {
+      const on = b === btn;
+      b.classList.toggle('selected', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   });
 });
 
