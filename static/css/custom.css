@@ -264,10 +264,9 @@ article blockquote {
 .social-icons a[aria-label="Threads"]:hover { color: #000; }
 .social-icons a[aria-label="Email"]:hover { color: var(--color-primary); }
 
-.social-icons svg {
-  width: 22px;
-  height: 22px;
-  display: block;
+.social-icons i {
+  font-size: 20px;
+  line-height: 1;
 }
 
 /* Sidebar variant — subtle divider above */
@@ -470,7 +469,7 @@ div.notices p:first-child::before {
   position: absolute;
   top: 2px;
   color: #fff;
-  font-family: "Font Awesome 5 Free";
+  font-family: "Font Awesome 6 Free";
   font-weight: 900;
   content: "\f06a";
   left: 10px;
