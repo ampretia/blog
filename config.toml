@@ -17,9 +17,9 @@ home = ["HTML", "RSS"]
 
 [params]
   header_image = "img/Programming1600x400_a.jpg"
-  SEOTitle = "Ampretia:Dev Blog Matthew White"
-  description = ""
-  keyword = "Web, Kubernetes"
+  SEOTitle = "Ampretia:Dev — Matthew White"
+  description = "Essays on software engineering, cloud, data systems and the tools that hold them together."
+  keyword = "Software Engineering, Kubernetes, Cloud, Agents, Java"
   slogan = "All Things Software Development (and more)"
 
   image_404 = "img/Programming1600x400_a.jpg"
@@ -58,14 +58,14 @@ home = ["HTML", "RSS"]
   #custom_js = ["js/lightbox.js", "https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js", "js/main.js"]
 
   [params.social]
-  rss            = true 
+  rss            = true
   #email          = "youremail@gmail.com"
-  #facebook      = "full profile url in facebook"
-  twitter        = "https://twitter.com/calanais"
-  linkedin       = "https://www.linkedin.com/in/matthewbwhiteuk/"
-  stackoverflow  = "https://stackoverflow.com/users/1332076/calanais"
-  instagram     = "https://www.instagram.com/callanaish/"
   github         = "https://github.com/mbwhite"
+  linkedin       = "https://www.linkedin.com/in/matthewbwhiteuk/"
+  threads        = "https://www.threads.net/@callanaish"
+  #twitter        = "https://twitter.com/calanais"
+  #stackoverflow  = "https://stackoverflow.com/users/1332076/calanais"
+  #instagram     = "https://www.instagram.com/callanaish/"
   ##wechat         = "your wechat qr code image"
   #medium        = "full profile url in medium"
   #slack         = "full workspace url in slack"
@@ -104,8 +104,8 @@ home = ["HTML", "RSS"]
   title =  "ARCHIVE"
   href =  "/top/archive/"
   [[params.addtional_menus]]
-  title =  "ABOUT🔗"
-  href =  "https://calanais.me.uk/"
+   title =  "ABOUT"
+   href =  "https://calanais.me.uk/"
 
 [permalinks]
   posts = '/:year/:month/:title/'
@@ -115,16 +115,7 @@ home = ["HTML", "RSS"]
     endLevel = 2
     startLevel = 1
   [markup.highlight]
-    style = "swapoff"
+    style = "github"
+    lineNos = false
+    noClasses = false
 
-[params.giscus]
-  data_repo="ampretia/blog"
-  data_repo_id="R_kgDOHRQOhQ"
-  data_category="Announcements"
-  data_category_id="DIC_kwDOHRQOhc4CPAUr"
-  data_mapping="pathname"
-  data_reactions_enabled="1"
-  data_emit_metadata="0"
-  data_theme="light"
-  data_lang="en"
-  crossorigin="anonymous"

@@ -1,17 +1,10 @@
 window.addEventListener('DOMContentLoaded', function () {
-  if (typeof Prism === 'undefined') {
-    return;
-  }
-
-  Prism.plugins = Prism.plugins || {};
-  if (Prism.plugins.autoloader) {
-    Prism.plugins.autoloader.languages_path = 'https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/';
-  }
-
   var codeBlocks = document.querySelectorAll('pre > code[class*="language-"], pre > code[class*="lang-"]');
   codeBlocks.forEach(function (code) {
     var pre = code.parentElement;
     if (!pre) return;
+
+    if (pre.closest('.code-block-wrapper')) return;
 
     if (!pre.classList.contains('code-block')) {
       pre.classList.add('code-block');
@@ -68,6 +61,4 @@ window.addEventListener('DOMContentLoaded', function () {
     header.appendChild(button);
     wrapper.insertBefore(header, pre);
   });
-
-  Prism.highlightAll();
 });

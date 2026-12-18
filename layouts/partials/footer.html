@@ -3,219 +3,32 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-                <ul class="list-inline text-center">                  
-                    {{ with .Site.Params.social.email }}
-                    <li>
-                        <a href="mailto:{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-		           {{ end }}
-                    {{ with .Site.Params.social.twitter }}
-                    <li>
-                        <a href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-twitter fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-                    {{ end }}
-                    {{ with .Site.Params.social.zhihu }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab  fa-stack-1x fa-inverse">知</i>
-                            </span>
-                        </a>
-                    </li>
-		            {{ end }}
-                    {{ with .Site.Params.social.weibo }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-weibo fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-		           {{ end }}
-                    {{ with .Site.Params.social.facebook }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-facebook fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-		           {{ end }}
-
-		            <!-- Huabing: add wechat QR code link -->
-                    {{ with .Site.Params.social.wechat }}
-                    <li>
-                        <a target="_blank" href="{{ . | relURL }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-weixin fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-		            {{ end }}
+                <div class="social-icons">
                     {{ with .Site.Params.social.github }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-github fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-		            {{ end }}
-                    {{ with .Site.Params.social.gitlab }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-gitlab fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-                    {{ end }}
-                    {{ with .Site.Params.social.git }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-git fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
+                    <a href="{{ . }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297a12 12 0 0 0-3.794 23.4c.6.11.82-.26.82-.58v-2.02c-4.91 1.07-5.95-2.37-5.95-2.37-.8-2.03-1.96-2.57-1.96-2.57-1.6-1.1.12-1.08.12-1.08 1.77.12 2.7 1.82 2.7 1.82 1.57 2.69 4.12 1.91 5.12 1.46.16-1.14.62-1.91 1.12-2.35-3.9-.45-8-1.95-8-8.68 0-1.92.69-3.48 1.81-4.71-.18-.45-.79-2.23.17-4.64 0 0 1.48-.47 4.85 1.8a16.48 16.48 0 0 1 8.82 0c3.37-2.27 4.85-1.8 4.85-1.8.96 2.41.35 4.19.17 4.64 1.12 1.23 1.81 2.79 1.81 4.71 0 6.74-4.11 8.22-8.02 8.66.63.55 1.2 1.63 1.2 3.28v4.86c0 .32.21.69.82.58A12 12 0 0 0 12 .297z"/></svg>
+                    </a>
                     {{ end }}
                     {{ with .Site.Params.social.linkedin }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-		           {{ end }}
-                    {{ with .Site.Params.social.medium }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-medium fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
+                    <a href="{{ . }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.026-3.037-1.85-3.037-1.85 0-2.132 1.444-2.132 2.939v5.667H9.357V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.123 2.062 2.062 0 0 1 0 4.123zM6.865 20.452H3.806V9h3.059v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.454C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+                    </a>
                     {{ end }}
-                    {{ with .Site.Params.social.stackoverflow }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-stack-overflow fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
+                    {{ with .Site.Params.social.threads }}
+                    <a href="{{ . }}" target="_blank" rel="noopener" aria-label="Threads" title="Threads">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509A10.48 10.48 0 0 1 1.35 14.2c-.045-1.34.14-2.66.55-3.88a9.7 9.7 0 0 1 2.37-3.47A8.96 8.96 0 0 1 7.9 4.83a10.08 10.08 0 0 1 4.37-.974c1.46-.006 2.7.3 3.77.89a7.35 7.35 0 0 1 2.47 2.2l-1.72 1.07a5.5 5.5 0 0 0-1.87-1.58 6.06 6.06 0 0 0-2.85-.7c-2.6.02-4.47 1.06-5.53 3.1a7.9 7.9 0 0 0-.76 3.37c0 2.44.86 4.33 2.56 5.61 1.5 1.13 3.54 1.7 6.06 1.72 1.07 0 1.95-.1 2.68-.31.74-.2 1.35-.52 1.83-.95.47-.43.84-.98 1.09-1.64.25-.66.38-1.45.38-2.34 0-1.15-.23-2.07-.7-2.75-.46-.68-1.15-1.08-2.05-1.2l-.41-.05.08-1.92.44.04c1.33.14 2.37.72 3.08 1.72.71 1 1.07 2.33 1.07 3.95 0 1.19-.18 2.22-.54 3.07a5.2 5.2 0 0 1-1.54 2.16c-.67.59-1.5 1.03-2.48 1.31-.98.28-2.13.42-3.43.42zm.02-7.22c-.86 0-1.57-.23-2.1-.7-.53-.46-.8-1.08-.8-1.84 0-.76.27-1.38.8-1.84.53-.46 1.24-.7 2.1-.7.86 0 1.57.23 2.1.7.53.46.8 1.08.8 1.84 0 .77-.27 1.39-.8 1.85-.53.46-1.24.69-2.1.69z"/></svg>
+                    </a>
                     {{ end }}
-                    {{ with .Site.Params.social.reddit }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-reddit fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
+                    {{ with .Site.Params.social.email }}
+                    <a href="mailto:{{ . }}" aria-label="Email" title="Email">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+                    </a>
                     {{ end }}
-                    {{ with .Site.Params.social.slack }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-slack fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-                    {{ end }}
-                    {{ with .Site.Params.social.mastodon }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-mastodon fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-                    {{ end }}
-                    {{ with .Site.Params.social.keybase }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-keybase fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-            {{ end }}
-            {{ with .Site.Params.social.xing }}
-            <li>
-                <a target="_blank" href="{{ . }}">
-                    <span class="fa-stack fa-lg">
-                        <i class="fas fa-circle fa-stack-2x"></i>
-                        <i class="fab fa-xing fa-stack-1x fa-inverse"></i>
-                    </span>
-                </a>
-            </li>
-            {{ end }}
-            {{ with .Site.Params.social.instagram }}
-            <li>
-                <a target="_blank" href="{{ . }}">
-                    <span class="fa-stack fa-lg">
-                        <i class="fas fa-circle fa-stack-2x"></i>
-                        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
-                    </span>
-                </a>
-            </li>
-            {{ end }}
-            {{ with .Site.Params.social.flickr }}
-            <li>
-                <a target="_blank" href="{{ . }}">
-                    <span class="fa-stack fa-lg">
-                        <i class="fas fa-circle fa-stack-2x"></i>
-                        <i class="fab fa-flickr fa-stack-1x fa-inverse"></i>
-                    </span>
-                </a>
-            </li>
-           {{ end }}
-           {{ if .Site.Params.social.rss }}
-                   <li>
-                       <a href='{{ with .OutputFormats.Get "RSS" }}{{ .RelPermalink }}{{ end }}' rel="alternate" type="application/rss+xml" title="{{ .Site.Title | default "" }}" >
-                           <span class="fa-stack fa-lg">
-                               <i class="fas fa-circle fa-stack-2x"></i>
-                               <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
-                           </span>
-                       </a>
-                   </li>
-            {{ end }}
-             </ul>
-		<p class="copyright text-muted">
+                </div>
+ 		<p class="copyright text-muted">
                     Copyright &copy; {{ .Site.Title }} {{ now.Year }} {{- if .Site.Params.icp }} | {{ with .Site.Params.icp }}{{ . | markdownify }}{{ end }}{{- end}}
                     <br>
-                    Based on <a href="https://themes.gohugo.io/hugo-theme-cleanwhite">CleanWhite Hugo Theme</a> by <a href="https://zhaohuabing.com">Huabing</a> |
-                    <iframe
-                        style="margin-left: 2px; margin-bottom:-5px;"
-                        frameborder="0" scrolling="0" width="100px" height="20px"
-                        src="https://ghbtns.com/github-btn.html?user=zhaohuabing&repo=hugo-theme-cleanwhite&type=star&count=true" >
-                    </iframe>
+                    Based on <a href="https://themes.gohugo.io/hugo-theme-cleanwhite">CleanWhite Hugo Theme</a> by <a href="https://zhaohuabing.com">Huabing</a>
                 </p>
             </div>
         </div>

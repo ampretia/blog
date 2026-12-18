@@ -6,7 +6,11 @@
 {{ if and (eq $paginator.PageNumber 1) (gt (len $pages) 0) }}
 {{ $featured := index $pages 0 }}
 {{ $featuredCategory := index ($featured.GetTerms "categories") 0 }}
-<div class="featured-post-card" {{ if $featuredCategory }}data-category="{{ $featuredCategory.Name | lower }}"{{ end }}>
+{{ $thumb := or $featured.Params.thumbnail $featured.Params.image }}
+<div class="featured-post-card{{ if $thumb }} has-thumb{{ end }}" {{ if $featuredCategory }}data-category="{{ $featuredCategory.Name | lower }}"{{ end }}>
+  {{ if $thumb }}
+  <img class="featured-post-thumbnail" src="{{ $thumb | relURL }}" alt="" loading="lazy" />
+  {{ end }}
   <!-- Featured Content -->
   <div class="featured-post-content">
     <span class="featured-post-label">Featured</span>
@@ -57,102 +61,110 @@
 <div class="post-grid">
   {{ range $cards }}
   {{ $category := index (.GetTerms "categories") 0 }}
+  {{ $ct := or .Params.thumbnail .Params.image }}
   <article class="post-card" {{ if $category }}data-category="{{ $category.Name | lower }}"{{ end }}>
+    {{ if $ct }}
+    <img class="post-card-thumbnail" src="{{ $ct | relURL }}" alt="" loading="lazy" />
+    {{ end }}
     <!-- Post Content -->
     <div class="post-card-content">
       <!-- Tags -->
-      {{ if .GetTerms "tags" }}
-      <div class="post-card-tags">
-        {{ range first 2 (.GetTerms "tags") }}
-        <a href="{{ .RelPermalink }}" class="post-card-tag">{{ .LinkTitle }}</a>
-        {{ end }}
-      </div>
-      {{ end }}
+       {{ if .GetTerms "tags" }}
+       <div class="post-card-tags">
+         {{ range first 2 (.GetTerms "tags") }}
+         <a href="{{ .RelPermalink }}" class="post-card-tag">{{ .LinkTitle }}</a>
+         {{ end }}
+       </div>
+       {{ end }}
 
-      <!-- Title -->
-      <h3 class="post-card-title">
-        <a href="{{ .Permalink }}">{{ .Title }}</a>
-      </h3>
+       <!-- Title -->
+       <h3 class="post-card-title">
+         <a href="{{ .Permalink }}">{{ .Title }}</a>
+       </h3>
 
-      <!-- Intro -->
-      <p class="post-card-excerpt">
-        {{ if .Params.description }}
-          {{ .Params.description }}
-        {{ else if .Params.subtitle }}
-          {{ .Params.subtitle }}
-        {{ else }}
-          {{ .Summary }}
-        {{ end }}
-      </p>
+       <!-- Intro -->
+       <p class="post-card-excerpt">
+         {{ if .Params.description }}
+           {{ .Params.description }}
+         {{ else if .Params.subtitle }}
+           {{ .Params.subtitle }}
+         {{ else }}
+           {{ .Summary }}
+         {{ end }}
+       </p>
 
-      <!-- Metadata -->
-      <div class="post-card-meta">
-        <span class="post-card-date">
-          {{ if .Params.metadata }}
-            {{ range $index, $element := .Params.metadata }}
-              {{ if .link }}
-                <a href="{{ .link }}">{{ .text }}</a>
-              {{ else }}
-                {{ .text }}
-              {{ end }}
-            {{ end }}
-          {{ else }}
-            {{ .Date.Format "Jan 2, 2006" }}
-          {{ end }}
-        </span>
-      </div>
-      <a href="{{ .Permalink }}" class="featured-post-cta">Read Article</a>
-    </div>
-  </article>
-  {{ end }}
-</div>
-{{ else }}
-<!-- Single Featured Post (no additional cards) -->
-<div class="post-grid single-column">
-  {{ range (after 1 $pages) }}
-  {{ $category := index (.GetTerms "categories") 0 }}
-  <article class="post-card" {{ if $category }}data-category="{{ $category.Name | lower }}"{{ end }}>
-    <div class="post-card-content">
-      {{ if .GetTerms "tags" }}
-      <div class="post-card-tags">
-        {{ range first 2 (.GetTerms "tags") }}
-        <a href="{{ .RelPermalink }}" class="post-card-tag">{{ .LinkTitle }}</a>
-        {{ end }}
-      </div>
-      {{ end }}
+       <!-- Metadata -->
+       <div class="post-card-meta">
+         <span class="post-card-date">
+           {{ if .Params.metadata }}
+             {{ range $index, $element := .Params.metadata }}
+               {{ if .link }}
+                 <a href="{{ .link }}">{{ .text }}</a>
+               {{ else }}
+                 {{ .text }}
+               {{ end }}
+             {{ end }}
+           {{ else }}
+             {{ .Date.Format "Jan 2, 2006" }}
+           {{ end }}
+         </span>
+       </div>
+       <a href="{{ .Permalink }}" class="post-card-cta">Read Article</a>
+     </div>
+   </article>
+   {{ end }}
+ </div>
+ {{ else }}
+ <!-- Single Featured Post (no additional cards) -->
+ <div class="post-grid single-column">
+   {{ range (after 1 $pages) }}
+   {{ $category := index (.GetTerms "categories") 0 }}
+   {{ $ct2 := or .Params.thumbnail .Params.image }}
+   <article class="post-card" {{ if $category }}data-category="{{ $category.Name | lower }}"{{ end }}>
+     {{ if $ct2 }}
+     <img class="post-card-thumbnail" src="{{ $ct2 | relURL }}" alt="" loading="lazy" />
+     {{ end }}
+     <div class="post-card-content">
+       {{ if .GetTerms "tags" }}
+       <div class="post-card-tags">
+         {{ range first 2 (.GetTerms "tags") }}
+         <a href="{{ .RelPermalink }}" class="post-card-tag">{{ .LinkTitle }}</a>
+         {{ end }}
+       </div>
+       {{ end }}
 
-      <h3 class="post-card-title">
-        <a href="{{ .Permalink }}">{{ .Title }}</a>
-      </h3>
+       <h3 class="post-card-title">
+         <a href="{{ .Permalink }}">{{ .Title }}</a>
+       </h3>
 
-      <p class="post-card-excerpt">
-        {{ if .Params.description }}
-          {{ .Params.description }}
-        {{ else if .Params.subtitle }}
-          {{ .Params.subtitle }}
-        {{ else }}
-          {{ .Summary }}
-        {{ end }}
-      </p>
+       <p class="post-card-excerpt">
+         {{ if .Params.description }}
+           {{ .Params.description }}
+         {{ else if .Params.subtitle }}
+           {{ .Params.subtitle }}
+         {{ else }}
+           {{ .Summary }}
+         {{ end }}
+       </p>
 
-      <div class="post-card-meta">
-        <span class="post-card-date">
-          {{ if .Params.metadata }}
-            {{ range $index, $element := .Params.metadata }}
-              {{ if .link }}
-                <a href="{{ .link }}">{{ .text }}</a>
-              {{ else }}
-                {{ .text }}
-              {{ end }}
-            {{ end }}
-          {{ else }}
-            {{ .Date.Format "Jan 2, 2006" }}
-          {{ end }}
-        </span>
-      </div>
-      <a href="{{ .Permalink }}" class="featured-post-cta">Read Article</a>
-    </div>
-  </article>
-  {{ end }}
-</div>
+       <div class="post-card-meta">
+         <span class="post-card-date">
+           {{ if .Params.metadata }}
+             {{ range $index, $element := .Params.metadata }}
+               {{ if .link }}
+                 <a href="{{ .link }}">{{ .text }}</a>
+               {{ else }}
+                 {{ .text }}
+               {{ end }}
+             {{ end }}
+           {{ else }}
+             {{ .Date.Format "Jan 2, 2006" }}
+           {{ end }}
+         </span>
+       </div>
+       <a href="{{ .Permalink }}" class="post-card-cta">Read Article</a>
+     </div>
+   </article>
+   {{ end }}
+ </div>
 {{ end }}
